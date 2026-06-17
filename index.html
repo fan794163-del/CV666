@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CV666.COM - Official Platform</title>
+    
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-storage-compat.js"></script>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyDzX1M74cYgDj4w-ElFLdlXGYnDAz3CInE",
+            authDomain: "my-aviator-game-5dd94.firebaseapp.com",
+            databaseURL: "https://my-aviator-game-5dd94-default-rtdb.firebaseio.com",
+            projectId: "my-aviator-game-5dd94",
+            storageBucket: "my-aviator-game-5dd94.firebasestorage.app",
+            messagingSenderId: "674926128838",
+            appId: "1:674926128838:web:f56081adb303f84d5331c7",
+            measurementId: "G-LMVJBT2PKZ"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+        const auth = firebase.auth();
+    </script>
+
+    <style>
+    body { margin: 0; padding: 0; font-family: Arial, sans-serif; background-color: #0b1a17; color: white; }
+    
+    @keyframes flashEffect {
+        0% { box-shadow: 0 0 0px #38bdf8; }
+        20% { box-shadow: 0 0 20px #38bdf8; }
+        40% { box-shadow: 0 0 0px #38bdf8; }
+        100% { box-shadow: 0 0 0px #38bdf8; }
+    }
+
+    @keyframes scrollText {
+        from { transform: translateX(100%); }
+        to { transform: translateX(-100%); }
+    }
+
+    .trans-item { 
+        background: #1a332e; 
+        padding: 15px; 
+        border-radius: 12px; 
+        display: flex; 
+        justify-content: space-between; 
+        align-items: center; 
+        border: 1px solid #2d4d47; 
+        margin-bottom: 10px; 
+        flex-wrap: wrap; 
+        word-break: break-all; 
+    }
+
+    .status-badge { 
+        font-size: 11px; 
+        padding: 3px 8px; 
+        border-radius: 5px; 
+        font-weight: bold; 
+        text-transform: uppercase; 
+    }
+
+    /* বর্ডারের ভিতরে স্লাইডার স্টাইল */
+    .slider-container { width: 90%; height: 180px; margin: 15px auto; position: relative; border: 2px solid #22c55e; border-radius: 10px; overflow: hidden; }
+    .slide { width: 100%; height: 100%; position: absolute; display: none; }
+    .slide img { width: 100%; height: 100%; object-fit: fill; }
+
+    #authContainer { background-image: url('https://i.ibb.co/8n9fZdJC/444801d94aa1f59fb5f911e506184c14.jpg'); background-size: cover; background-position: center; height: 100vh; display: flex; justify-content: center; align-items: center; }
+    .auth-card { background: rgba(0,0,0,0.7); padding: 25px; width: 85%; max-width: 350px; text-align: center; border-radius: 20px; border: 1px solid #333; }
+    .input-f { width: 100%; padding: 14px; margin: 10px 0; background: rgba(255,255,255,0.1); border: 1px solid #000; color: white; border-radius: 12px; box-sizing: border-box; }
+    .action-btn { width: 100%; padding: 15px; background: #22c55e; border: none; color: white; border-radius: 12px; cursor: pointer; font-weight: bold; }
+    
+    #menuContainer { display: none; padding-bottom: 70px; }
+    
+    /* হেডার পরিবর্তন: গ্যাপ কমিয়ে আনা হয়েছে */
+    .header { 
+        background: #112622; 
+        padding: 10px 15px; 
+        display: flex; 
+        justify-content: flex-start; /* সব কিছু বামে নিয়ে আসবে */
+        align-items: center; 
+        gap: 5px; /* মেনু আইকন ও টেক্সটের মাঝে এক সুতা গ্যাপ */
+        border-bottom: 2px solid #2d4d47; 
+    }
+
+    .marquee-wrapper { background: #22c55e; color: white; padding: 10px 0; overflow: hidden; white-space: nowrap; }
+    .marquee-text { display: inline-block; animation: scrollText 15s linear infinite; font-weight: bold; font-size: 14px; }
+    .balance-area { display: flex; align-items: center; gap: 8px; background: #0b1a17; padding: 5px 10px; border-radius: 20px; border: 1px solid #2d4d47; margin-left: auto; }
+    .balance-text { font-size: 14px; font-weight: bold; color: #ffce3a; }
+    .plus-btn { background: #22c55e; color: white; width: 20px; height: 20px; border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; font-size: 14px; font-weight: bold; }
+    
+    .game-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 15px; }
+    .game-item { background: #1a332e; border: 1px solid #2d4d47; border-radius: 8px; overflow: hidden; cursor: pointer; animation: flashEffect 2s infinite; }
+    .game-item img { width: 100%; height: 90px; object-fit: cover; display: block; }
+    
+    .nav-bar { position: fixed; bottom: 0; width: 100%; display: flex; justify-content: space-around; background: #0f2420; padding: 12px 0; border-top: 1px solid #2d4d47; }
+    .nav-item { text-align: center; font-size: 11px; cursor: pointer; }
+    #gameArea { display: none; height: 100vh; position: fixed; top:0; left:0; width: 100%; z-index: 9999; }
+    .sidebar { height: 100%; width: 0; position: fixed; z-index: 10000; top: 0; left: 0; background: #112622; overflow-x: hidden; transition: 0.3s; padding-top: 60px; }
+    .sidebar a { padding: 15px; text-decoration: none; font-size: 18px; color: white; display: block; cursor: pointer; }
+    .modal { display: none; position: fixed; z-index: 20000; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); padding: 20px; box-sizing: border-box; overflow-y: auto; }
+    #profilePicDisplay { width: 100px; height: 100px; border-radius: 50%; background: #222; margin: 10px auto; border: 2px solid #22c55e; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 30px; }
+</style>
+</head>
+<body>
+
+    <div id="authContainer">
+        <div class="auth-card">
+            <h2 id="titleText" style="margin-top:0;">LOGIN</h2>
+            <div id="loginForm">
+                <input type="number" id="lPhone" class="input-f" placeholder="Mobile (11 digit)">
+                <input type="password" id="lPass" class="input-f" placeholder="Password (6 digit)">
+                <button class="action-btn" onclick="handleLogin()">LOGIN</button>
+            </div>
+            <div id="regForm" style="display:none;">
+                <input type="text" id="rName" class="input-f" placeholder="Full Name">
+                <input type="number" id="rPhone" class="input-f" placeholder="Mobile (11 digit)">
+                <input type="password" id="rPass" class="input-f" placeholder="Password (6 digit)">
+                <button class="action-btn" style="background:#ff3838" onclick="handleRegister()">REGISTER</button>
+            </div>
+            <div style="margin-top:15px; font-size: 14px;">
+                <span onclick="showAuth('login')" style="cursor:pointer; color:#22c55e;">Login</span> | 
+                <span onclick="showAuth('reg')" style="cursor:pointer; color:#ff3838;">Register</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="menuContainer">
+        <div class="header">
+            <div style="font-size:24px; cursor:pointer;" onclick="document.getElementById('sideBar').style.width='70%'">☰</div>
+            <div style="font-weight:bold; font-size:18px;">CV666.COM</div>
+            <div class="balance-area">
+                <div id="balanceDisplay" class="balance-text">৳ 0.00</div>
+                <div class="plus-btn" onclick="showModal('depositModal')">+</div>
+            </div>
+        </div>
+        
+        <div class="slider-container">
+            <div class="slide" style="display:block;"><img src="https://i.ibb.co/h12Ktdm1/430ba9f8d107985002d44b49a71ed7a5.jpg"></div>
+            <div class="slide"><img src="https://i.ibb.co/7t1Bmcbj/a1b5a522725207336fe4c5fc1f028281.jpg"></div>
+            <div class="slide"><img src="https://i.ibb.co/pr0rTMcd/f110abf4bfb43e600bb468247f5a245c.jpg"></div>
+        </div>
+
+        <div class="marquee-wrapper">
+            <div class="marquee-text">স্বাগতম CV666.COM এ! গেম খেলুন আর জিতুন! ৫ মিনিটে উইথড্র নিশ্চিত। কোনো সমস্যায় সাপোর্টে মেসেজ দিন।</div>
+        </div>
+        
+        <div id="sideBar" class="sidebar">
+            <a onclick="document.getElementById('sideBar').style.width='0'"><< Close</button>
+            <a onclick="showModal('profileModal')">👤 Profile</a>
+            <a onclick="showModal('depositModal')">💰 Deposit</a>
+            <a onclick="showModal('withdrawModal')">💸 Withdraw</a>
+            <a onclick="loadTransactionHistory()">🕰️ Ttransaction History</a>
+            <a onclick="loadGameHistory()">⏳ Game History</a>
+            <a onclick="confirmLogout()">🚪 Log Out</a>
+        </div>
+
+        <div class="game-grid">
+            <div class="game-item" onclick="launchGame()"><img src="https://i.ibb.co/TxDDHrcd/11a3232af3aed7ccb44841b060dd56a8.jpg"></div>
+            <div class="game-item" onclick="launchGame()"><img src="https://i.ibb.co/jvZNgRw5/dd129def885268171ed9eff88da74f48.jpg"></div>
+            <div class="game-item" onclick="launchGame()"><img src="https://i.ibb.co/pr9PLs73/7a9bd2146f626785c5fe9e332ea064d2.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/QFrySwVs/0dd47e40c0678ab96d3af10813063e94.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/kV3gfVms/b46feb1087be0556b09cb30b212c4573.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/93TNVfwZ/0b78f70c17452e1a8594511e77ad7a99.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/MyDrVKgc/d5cff00b7bc406ac4b0b335a07b4ec96.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/GQ0kYGN5/c95595b92fd6ba223f41134d0b34f12f.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/gZS6b0L2/3091aefa2daab95476e89509fd43dced.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/99McD6Vw/4c784377b95793286e9582cdf991b53c.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/Ld3br4sS/1939938a942a839e755457ef6feb99c5.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/FvWbWFF/1ec17ba753dd848cb455058b610f5ee3.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/SXV8MwFw/5208a6fab43de561cfa42296a21ad1d8.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/1J2F5dZQ/dfd5f629f0f156ddfe007d2321f07c19.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/rRxhV1Jf/cdc30aa604d13bbd379d98acc132bd65.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/yBxq0Jf6/f0ed01add153303fb909f5508394704a.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/Gv0TyRqk/9e8ab0ef94a9cf71308e8240cc9f98d8.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/r23H6GWZ/2f59718320003712bcaec8b5b01fe5c5.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/BHhTNSmL/03f6d27cb60a23f216bcadd9bed45954.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/4ZqcnbgM/baca1e5a5272e5ed1c807446437204bb.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/9HscCXws/a28908b88fc919b1d1af5006c1a1d9ce.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/BVByy7N3/6e756eb1fb6c2bf0c5bd9c892a268593.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/fd3DqPQ4/1b7024e560fdded1a1808ea9fef14a4e.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/zTdVMcHm/2da16468fe5f4ac3635c4de5a15f29f7.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/KcvqbSg5/4bb1f3b1cba23477669bd11104826722.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/kgzBVB5S/db5c24d14445a56e27aa4fffa2b4d8bf.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/mYBBxQy/7940b779591ffad3ce4c34618394787c.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/MkRKHLPy/24cedf2f901e8a2a666e091bbba39e92.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/21GQWHst/ab87bccd488c7dba40e2e172d1adfb96.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/TqDrtNhF/332302ebbf7788ed6acf2baf227ba854.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/0VhBjXrC/069b900763de01cb4383df6d0d5100b0.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/sdKM2L6Z/6364d0f2ab83f135e60ae425afb4a1d3.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/R4Njt73q/9a0d294935a21b8f7d696ee4b75c45ca.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/2Y7Zx7FJ/c347043f63b1032d113072e1a701c268.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/wTp0Nb0/0b3b351f5c5a53af4800a4d4b91a5e32.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/5XcYThTL/de301298c2231d1326ae08cb23f4db1a.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/7qLWwQ0/3f84f9dbedeea052614867ebe5215e48.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/fYjpfvYw/6e768cc1ed390f51331e04f31f612b48.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/7J99RdYx/6f89c5e1200fbd921afef303d6122a51.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/nshKkLT7/1ea1f647037739fac473e018115229b9.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/WWyP7ScK/3a16b30b1fa29e3fcf480e7856287be1.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/PGRjPcYQ/c500c0ecc7a5fa0c549ebf1be50ec4fe.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/pjHbFrHJ/937640c31c824fe657f7ea45d1b366a9.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/848QTtbQ/daaf0f888b94ce22cd9bc66a90944208.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/6R0H9rT0/b178b942bc9b113166c20eeb26723ce5.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/XfK2pHw9/7b5b5c7090ff34ac18f2c4537e16a31d.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/cXtLq9f0/05a050c86ff8956b6f88c248f5eb86c8.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/0RkdcFbs/990a0443acad1fe655baffce9218afa9.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/LhncYKH1/d133ac5117c8c98c4a737ab169ba9bd2.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/nsQRJwXf/352436e3706dad94636570faff27865c.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/qY3Gxv3p/281441b78298501f6cf2f0c7d52aa717.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/5Wn4WxV6/42795ae7dec4d8094dd917eb97956220.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/m3zwkXC/473d988fd6a04845bae0844ddb16da9e.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/fzdyTFD3/d295e72a6721f3a747cb2087cc841f3a.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/HfM9r6D8/e359be2cc0d492ec86195b0a9db37756.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/Q3KMTTq9/fa93ef32c1aa726c032f401418dfcd01.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/CsYRyWXq/d38fc407bb48df6ea31eedb1fc17653e.jpg"></div>
+            <div class="game-item"><img src="https://i.ibb.co/prMJcDKr/1ad62b8a5139bc846fa972ff08f40e40.jpg"></div>
+        </div>
+
+        <div class="nav-bar">
+            <div class="nav-item" onclick="location.reload()">🏠<br>Home</div>
+            <div class="nav-item" onclick="document.getElementById('sideBar').style.width='70%'">👤<br>Menu</div>
+        </div>
+    </div>
+
+    <div id="gameArea"></div>
+
+<div id="profileModal" class="modal" style="background: #0b1a17; padding: 20px;">
+    <div style="display: flex; align-items: center; margin-bottom: 20px; cursor: pointer;" onclick="this.parentElement.style.display='none'">
+        <span style="font-size: 24px;">←</span> <span style="margin-left: 10px; font-weight: bold;">MY PROFILE</span>
+    </div>
+    
+    <div style="background: #1a332e; border: 1px solid #2d4d47; border-radius: 20px; padding: 20px; text-align: center; margin-bottom: 20px;">
+        <div style="background: #22c55e; display: inline-block; padding: 5px 15px; border-radius: 20px; font-size: 12px; margin-bottom: 10px;">GENERAL</div>
+        <h3 id="pName" style="margin: 10px 0;">User_01866128747</h3>
+        <div style="display: flex; gap: 10px; margin-top: 15px;">
+            <div style="flex: 1; border: 1px solid #2d4d47; padding: 10px; border-radius: 10px;">
+                <div style="font-size: 12px; color: #888;">BALANCE</div>
+                <div id="profileBalance" style="color: #22c55e; font-weight: bold;">৳ 0.00</div>
+            </div>
+            <div style="flex: 1; border: 1px solid #2d4d47; padding: 10px; border-radius: 10px;">
+                <div style="font-size: 12px; color: #888;">STATUS</div>
+                <div style="color: #22c55e; font-weight: bold;">ACTIVE</div>
+            </div>
+        </div>
+    </div>
+
+    <div style="background: #1a332e; border: 1px solid #2d4d47; border-radius: 20px; padding: 20px; margin-bottom: 20px;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+            <span>📞 Phone Number</span> <span id="pPhone">01866128747</span>
+        </div>
+        <div style="display: flex; justify-content: space-between;">
+            <span>✉ Email Address</span> <span id="pEmail">01866128747@phone.com</span>
+        </div>
+    </div>
+
+    <div style="border: 2px dashed #2d4d47; border-radius: 15px; padding: 15px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <div>
+            <div style="font-size: 12px; color: #888;">AFFILIATE CODE</div>
+            <div id="affCode" style="font-size: 18px; font-weight: bold;">537FC1B5</div>
+        </div>
+        <button onclick="copyAffiliate()" style="background: #7c3aed; color: white; border: none; padding: 8px 15px; border-radius: 8px; cursor: pointer;">Copy</button>
+    </div>
+
+    <button style="width: 100%; padding: 15px; background: #7c3aed; color: white; border: none; border-radius: 15px; font-weight: bold; cursor: pointer;">UPDATE INFORMATION</button>
+</div>
+
+    <div id="depositModal" class="modal" style="background: #0b1a17; padding: 20px; overflow-y: auto;">
+    <div style="text-align: center; margin-bottom: 20px;">
+        <h2 style="margin: 5px 0; color: #fff;">💰 DEPOSIT CENTER</h2>
+        <p style="color: #ffce3a; font-size: 14px;">Minimum Deposit: ৳500</p>
+    </div>
+
+    <p style="margin-bottom: 10px;">১. মেথড সিলেক্ট করুন</p>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px;">
+        <div class="m-box" onclick="selectMethod('Bkash', this)" style="border: 2px solid #2d4d47; padding: 10px; border-radius: 10px; text-align: center; cursor: pointer;">
+            <img src="https://i.ibb.co/hFhRMnLV/9b374071a6d667283f013bc580315892.jpg" style="width: 40px; height: 40px; border-radius: 5px;"><br>Bkash
+        </div>
+        <div class="m-box" onclick="selectMethod('Nagad', this)" style="border: 2px solid #2d4d47; padding: 10px; border-radius: 10px; text-align: center; cursor: pointer;">
+            <img src="https://i.ibb.co/6Rns47sb/81e759a7c71b86deaf09d2c121cbb651.jpg" style="width: 40px; height: 40px; border-radius: 5px;"><br>Nagad
+        </div>
+        <div class="m-box" onclick="selectMethod('Rocket', this)" style="border: 2px solid #2d4d47; padding: 10px; border-radius: 10px; text-align: center; cursor: pointer;">
+            <img src="https://i.ibb.co/2xQ9hmV/020a3dc7d1b2d71f15d7fbfa95e6f60c.jpg" style="width: 40px; height: 40px; border-radius: 5px;"><br>Rocket
+        </div>
+    </div>
+
+<div id="paymentInfoArea" style="display: none; background: #1a332e; padding: 15px; border-radius: 10px; margin-bottom: 20px; border: 1px solid #22c55e;">
+    <p style="margin: 0 0 10px 0; color: #fff;">সেন্ড মানি করুন এই নাম্বারে:</p>
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <span id="targetNumber" style="font-size: 22px; font-weight: bold; color: #ffce3a;">01866128747</span>
+        <button onclick="copyNumber()" style="background: #7c3aed; border: none; color: white; padding: 5px 10px; border-radius: 5px; cursor: pointer;">📋 কপি</button>
+    </div>
+</div>
+
+    <p style="margin-bottom: 10px;">২. টাকার পরিমাণ সিলেক্ট করুন</p>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px;">
+        <button onclick="setAmount(500)" style="padding: 10px; background: #1a332e; border: 1px solid #22c55e; color: white; border-radius: 5px;">৳500</button>
+        <button onclick="setAmount(1000)" style="padding: 10px; background: #1a332e; border: 1px solid #22c55e; color: white; border-radius: 5px;">৳1000</button>
+        <button onclick="setAmount(2000)" style="padding: 10px; background: #1a332e; border: 1px solid #22c55e; color: white; border-radius: 5px;">৳2000</button>
+        <button onclick="setAmount(5000)" style="padding: 10px; background: #1a332e; border: 1px solid #22c55e; color: white; border-radius: 5px;">৳5000</button>
+        <button onclick="setAmount(10000)" style="padding: 10px; background: #1a332e; border: 1px solid #22c55e; color: white; border-radius: 5px;">৳10000</button>
+    </div>
+
+    <input type="number" id="dAmount" class="input-f" placeholder="৳৫০০ এর নিচে হবে না">
+    <input type="number" id="dNumber" class="input-f" placeholder="আপনার নাম্বার">
+    <div style="position: relative;">
+        <input type="text" id="dTid" class="input-f" placeholder="ট্রানজেকশন আইডি">
+        <button onclick="pasteTid()" style="position: absolute; right: 10px; top: 15px; background: #7c3aed; border: none; color: white; padding: 5px 10px; border-radius: 5px;">PASTE</button>
+    </div>
+
+    <button class="action-btn" style="background: #7c3aed; margin-top: 10px;" onclick="submitDeposit()">CONFIRM DEPOSIT</button>
+    <p onclick="document.getElementById('depositModal').style.display='none'" style="text-align: center; margin-top: 15px; cursor: pointer; color: #888;">← ফেরত</p>
+</div>
+
+<div id="withdrawModal" class="modal" style="background: #0b1a17; padding: 20px; border-radius: 20px; color: white;">
+    <div style="text-align: center; margin-bottom: 20px;">
+        <h2 style="margin: 5px 0;">💰 WITHDRAW CENTER</h2>
+    </div>
+
+    <p>১. পেমেন্ট মেথড সিলেক্ট করুন</p>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px;">
+        <div onclick="selectWithdrawMethod('Bkash', this)" style="border: 2px solid #2d4d47; padding: 10px; border-radius: 10px; text-align: center; cursor: pointer;">
+            <img src="https://i.ibb.co/hFhRMnLV/9b374071a6d667283f013bc580315892.jpg" style="width: 40px; height: 40px; border-radius: 5px;"><br>Bkash
+        </div>
+        <div onclick="selectWithdrawMethod('Nagad', this)" style="border: 2px solid #2d4d47; padding: 10px; border-radius: 10px; text-align: center; cursor: pointer;">
+            <img src="https://i.ibb.co/6Rns47sb/81e759a7c71b86deaf09d2c121cbb651.jpg" style="width: 40px; height: 40px; border-radius: 5px;"><br>Nagad
+        </div>
+        <div onclick="selectWithdrawMethod('Rocket', this)" style="border: 2px solid #2d4d47; padding: 10px; border-radius: 10px; text-align: center; cursor: pointer;">
+            <img src="https://i.ibb.co/2xQ9hmV/020a3dc7d1b2d71f15d7fbfa95e6f60c.jpg" style="width: 40px; height: 40px; border-radius: 5px;"><br>Rocket
+        </div>
+    </div>
+
+    <p>২. উইথড্র টাইপ</p>
+    <select id="wType" class="input-f" style="width: 100%; padding: 10px; margin-bottom: 15px; background: #1a332e; color: white; border: 1px solid #22c55e; border-radius: 5px;">
+        <option>Personal</option>
+        <option>Agent</option>
+    </select>
+
+    <p>৩. টাকার পরিমাণ</p>
+    <input type="number" id="wAmount" class="input-f" placeholder="টাকার পরিমাণ লিখুন" style="width: 100%; padding: 10px; margin-bottom: 15px; background: #1a332e; color: white; border: 1px solid #22c55e; border-radius: 5px;">
+
+    <p>৪. একাউন্ট নাম্বার</p>
+    <input type="number" id="wNumber" class="input-f" placeholder="আপনার নাম্বার" style="width: 100%; padding: 10px; margin-bottom: 15px; background: #1a332e; color: white; border: 1px solid #22c55e; border-radius: 5px;">
+
+    <button class="action-btn" style="width: 100%; padding: 15px; background: #7c3aed; color: white; border: none; border-radius: 10px; font-weight: bold;" onclick="submitWithdraw()">CONFIRM WITHDRAW</button>
+    <p onclick="document.getElementById('withdrawModal').style.display='none'" style="text-align: center; margin-top: 15px; cursor: pointer; color: #888;">← ফেরত</p>
+</div>
+
+<div id="transHistoryModal" style="display:none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #0f0f1a; z-index: 99999; overflow-y: auto; padding: 20px;">
+    <div style="max-width: 500px; margin: 0 auto;">
+        <div style="display: flex; align-items: center; margin-bottom: 20px; color: white;">
+            <span onclick="document.getElementById('transHistoryModal').style.display='none'" style="cursor:pointer; font-size: 24px; margin-right: 15px;">←</span>
+            <h2 style="margin: 0;">TRANSACTION HISTORY</h2>
+        </div>
+
+        <div style="background: linear-gradient(135deg, #7c3aed, #4f1d96); padding: 25px; border-radius: 20px; color: white; margin-bottom: 25px;">
+            <p style="margin: 0; font-size: 13px; opacity: 0.8;">WALLET BALANCE</p>
+            <h1 style="margin: 5px 0;" class="balance-display">৳ 0.00</h1>
+        </div>
+
+        <p style="color: #888; margin-bottom: 15px;">RECENT TRANSACTIONS</p>
+        
+        <div id="transactionList" style="margin-top: 10px; display: flex; flex-direction: column; gap: 10px;">
+    </div>
+    </div>
+</div>
+
+<div id="gameHistoryModal" style="display:none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #0b1a17; color: white; overflow-y: auto; padding: 20px;">
+    <div style="max-width: 500px; margin: 0 auto;">
+        <div style="display: flex; align-items: center; margin-bottom: 20px;">
+            <span onclick="document.getElementById('gameHistoryModal').style.display='none'" style="cursor:pointer; margin-right: 15px;">←</span>
+            <h2 style="margin: 0;">BETTING HISTORY</h2>
+        </div>
+        
+        <div style="background: linear-gradient(135deg, #7c3aed, #4f1d96); padding: 25px; border-radius: 20px; color: white;">
+            <p style="margin: 0; font-size: 13px; opacity: 0.8;">LIVE BALANCE</p>
+            <h1 style="margin: 5px 0;" class="balance-display">৳ 0.00</h1>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; margin-top: 20px; color: #888; font-size: 12px; padding: 0 10px;">
+            <span>GAME & DATE</span>
+            <span>DETAIL</span>
+            <span>STAKE</span>
+            <span>RESULT</span>
+        </div>
+        <hr style="border: 0; border-top: 1px solid #2d4d47; margin: 10px 0;">
+
+        <div id="gameList"></div>
+    </div>
+</div>
+
+    <script>
+
+function loadGameHistory() {
+    let uid = auth.currentUser.uid;
+    let list = document.getElementById('gameList');
+    list.innerHTML = ''; 
+
+    // রিয়েল-টাইম ব্যালেন্স আপডেট
+    db.ref('users/' + uid + '/balance').on('value', (snap) => {
+        let bal = snap.val() || 0;
+        // সব ব্যালেন্স এলিমেন্ট আপডেট করবে
+        document.querySelectorAll('.balance-display').forEach(el => {
+            el.innerText = '৳ ' + parseFloat(bal).toFixed(2);
+        });
+    });
+
+    // গেম হিস্ট্রি ফেচ করা
+    db.ref('bets/' + uid).once('value', (snap) => {
+        if (!snap.exists()) {
+            list.innerHTML = '<p style="text-align:center; color:#888; margin-top:50px;">No betting history found.</p>';
+        } else {
+            snap.forEach((child) => {
+                let d = child.val();
+                let item = `
+                <div style="display:flex; justify-content:space-between; padding:15px 5px; border-bottom:1px solid #2d4d47; font-size: 13px;">
+                    <div>${d.gameName || 'Game'}<br><small style="color:#888;">${new Date(d.time).toLocaleDateString()}</small></div>
+                    <div>${d.detail || '-'}</div>
+                    <div>৳${d.amount || 0}</div>
+                    <div style="color:${d.result === 'win' ? '#22c55e' : '#eab308'}">${d.result || 'Pending'}</div>
+                </div>`;
+                list.innerHTML += item;
+            });
+        }
+    });
+    document.getElementById('gameHistoryModal').style.display = 'block';
+}
+
+function loadTransactionHistory() {
+    let uid = auth.currentUser.uid;
+    let list = document.getElementById('transactionList');
+    list.innerHTML = ''; 
+
+    // ব্যালেন্স আপডেট করার অংশ
+    db.ref('users/' + uid + '/balance').once('value', (snap) => {
+        let bal = snap.val() || 0;
+        // হিস্ট্রি মডালের ভেতরের ব্যালেন্স আপডেট করা
+        document.querySelector('.balance-display').innerText = '৳ ' + parseFloat(bal).toFixed(2);
+    });
+
+    const fetchHistory = (path, type) => {
+        db.ref(path + '/' + uid).once('value', (snap) => {
+            snap.forEach((child) => {
+                let d = child.val();
+                let color = d.status === 'completed' ? '#22c55e' : '#eab308';
+                
+                let item = `
+                <div class="trans-item">
+                    <div style="flex: 1;">
+                        <div style="font-weight:bold;">${type} - ${d.method || 'N/A'}</div>
+                        <div style="font-size:11px; color:#888;">${new Date(d.time).toLocaleDateString()}</div>
+                    </div>
+                    <div style="text-align:right;">
+                        <div style="font-weight:bold;">৳${d.amount}</div>
+                        <div class="status-badge" style="background:${color}33; color:${color}; font-size:10px;">${d.status}</div>
+                    </div>
+                </div>`;
+                list.innerHTML += item;
+            });
+        });
+    };
+
+    fetchHistory('deposits', 'Deposit');
+    fetchHistory('withdraws', 'Withdraw');
+    
+    document.getElementById('transHistoryModal').style.display = 'block';
+}
+
+        function copyAffiliate() {
+    const code = document.getElementById('affCode').innerText;
+    navigator.clipboard.writeText(code).then(() => {
+        alert("Affiliate code copied!");
+    });
+}
+        let slideIndex = 0;
+        function showSlides() {
+            let slides = document.getElementsByClassName("slide");
+            for (let i = 0; i < slides.length; i++) { slides[i].style.display = "none"; }
+            slideIndex++;
+            if (slideIndex > slides.length) { slideIndex = 1 }
+            slides[slideIndex-1].style.display = "block";
+            setTimeout(showSlides, 3000); 
+        }
+        showSlides();
+
+        const myIcons = [
+            "https://i.ibb.co/PZ7RG8KF/6f45c98fd008d3d7aced4982dab0cbb3.jpg",
+            "https://i.ibb.co/9HyZLwPf/f741b7eca2e8fa2388ed76b46b8e8ed8.jpg",
+            "https://i.ibb.co/LbphWvd/56caea817253c8e93140ce9ec4bd6a0c.jpg",
+            "https://i.ibb.co/nqx5cPg8/1cf80870517e49a44063c111f5b526a2.jpg",
+            "https://i.ibb.co/fzKxyvXf/46da412bae312f093c31b53003bd57f1.jpg",
+            "https://i.ibb.co/1fSv4T4B/817bb3f365777c1dc80ee7207930ee04.jpg",
+            "https://i.ibb.co/LXrfkbQ0/de18baa78bd470dd9284749474a7f4ab.jpg",
+            "https://i.ibb.co/mFrzKKF3/912ef8351b32d2acb0b56b4a3f78a68f.jpg",
+            "https://i.ibb.co/MkgJsgyp/e37074f252c613ad54cca5d9876a4cda.jpg"
+        ];
+
+        function showIconOptions() {
+            const iconGrid = document.getElementById('iconGrid');
+            const iconSelection = document.getElementById('iconSelection');
+            iconGrid.innerHTML = '';
+            iconSelection.style.display = 'block';
+
+            myIcons.forEach(url => {
+                let img = document.createElement('img');
+                img.src = url;
+                img.style.width = '100%';
+                img.style.borderRadius = '50%';
+                img.style.cursor = 'pointer';
+                img.onclick = () => saveSelectedIcon(url);
+                iconGrid.appendChild(img);
+            });
+        }
+
+        function saveSelectedIcon(url) {
+            db.ref('users/' + auth.currentUser.uid + '/profilePic').set(url);
+            document.getElementById('iconSelection').style.display = 'none';
+            alert("আপনার প্রোফাইল আইকন আপডেট হয়েছে!");
+        }
+
+        function showAuth(type) {
+            document.getElementById('loginForm').style.display = type === 'login' ? 'block' : 'none';
+            document.getElementById('regForm').style.display = type === 'reg' ? 'block' : 'none';
+            document.getElementById('titleText').innerText = type.toUpperCase();
+        }
+        function showModal(id) { document.getElementById(id).style.display = 'block'; document.getElementById('sideBar').style.width='0'; }
+        
+        function confirmLogout() {
+            if(confirm("লগ আউট করতে চান?")) auth.signOut().then(() => { location.reload(); });
+        }
+
+        function handleRegister() {
+            let name = document.getElementById('rName').value;
+            let phone = document.getElementById('rPhone').value;
+            let pass = document.getElementById('rPass').value;
+            let email = phone + "@cv666.com"; 
+
+            if (!name || !phone || !pass) {
+                alert("সব ঘর পূরণ করুন!");
+                return;
+            }
+
+            auth.createUserWithEmailAndPassword(email, pass).then((userCredential) => {
+                db.ref('users/' + userCredential.user.uid).set({
+                    name: name,
+                    phone: phone,
+                    email: email,
+                    balance: 0.00
+                }).then(() => {
+                    alert("রেজিস্ট্রেশন সফল!");
+                    showAuth('login');
+                });
+            }).catch(e => alert(e.message));
+        }
+
+        function handleLogin() {
+            let phone = document.getElementById('lPhone').value + "@cv666.com";
+            let pass = document.getElementById('lPass').value;
+            auth.signInWithEmailAndPassword(phone, pass).catch(e => alert("ভুল তথ্য!"));
+        }
+
+        let selectedMethod = '';
+
+function selectMethod(method, element) {
+    selectedMethod = method;
+    
+    // লোগো হাইলাইট লজিক
+    document.querySelectorAll('.m-box').forEach(box => box.style.borderColor = '#2d4d47');
+    element.style.borderColor = '#22c55e';
+    
+    // পেমেন্ট ইনফো এরিয়া দেখানো
+    document.getElementById('paymentInfoArea').style.display = 'block';
+    
+    // আপনি চাইলে মেথড অনুযায়ী আলাদা নাম্বারও দেখাতে পারেন
+    // আপাতত আপনার দেওয়া নির্দিষ্ট নাম্বারটিই দেখাচ্ছে
+    document.getElementById('targetNumber').innerText = "01866128747"; 
+}
+
+// নম্বর কপি করার ফাংশন
+function copyNumber() {
+    const number = document.getElementById('targetNumber').innerText;
+    navigator.clipboard.writeText(number).then(() => {
+        alert("নাম্বারটি কপি হয়েছে!");
+    });
+}
+
+function setAmount(val) {
+    document.getElementById('dAmount').value = val;
+}
+
+function pasteTid() {
+    navigator.clipboard.readText().then(text => {
+        document.getElementById('dTid').value = text;
+    }).catch(err => alert("ক্লিপবোর্ড থেকে কপি করা সম্ভব হয়নি!"));
+}
+
+function submitDeposit() {
+    let amt = parseFloat(document.getElementById('dAmount').value);
+    let num = document.getElementById('dNumber').value;
+    let tid = document.getElementById('dTid').value;
+
+    if (!selectedMethod) { alert("একটি পেমেন্ট মেথড সিলেক্ট করুন!"); return; }
+    if (!amt || amt < 500) { alert("ন্যূনতম ৫০০ টাকা ডিপোজিট করতে হবে!"); return; }
+    if (!num || !tid) { alert("নাম্বার এবং ট্রানজেকশন আইডি দিন!"); return; }
+
+    db.ref('deposits/' + auth.currentUser.uid).push({
+        method: selectedMethod,
+        amount: amt,
+        number: num,
+        tid: tid,
+        status: 'pending',
+        time: Date.now()
+    }).then(() => {
+        alert("ডিপোজিট রিকোয়েস্ট সফল!");
+        document.getElementById('depositModal').style.display = 'none';
+        document.getElementById('dAmount').value = '';
+        document.getElementById('dNumber').value = '';
+        document.getElementById('dTid').value = '';
+    });
+}
+        // উইথড্র মেথড সিলেক্ট করার ফাংশন
+let selectedWithdrawMethod = '';
+
+function selectWithdrawMethod(method, element) {
+    selectedWithdrawMethod = method;
+    // আগের সিলেকশন বর্ডার রিসেট করা
+    document.querySelectorAll('#withdrawModal .m-box, #withdrawModal > div > div').forEach(box => box.style.borderColor = '#2d4d47');
+    // নতুন সিলেকশনের বর্ডার সবুজ করা
+    element.style.borderColor = '#22c55e';
+}
+
+// উইথড্র সাবমিট করার ফাংশন
+function submitWithdraw() {
+    let amt = parseFloat(document.getElementById('wAmount').value);
+    let num = document.getElementById('wNumber').value;
+    let type = document.getElementById('wType').value;
+    let uid = auth.currentUser.uid;
+
+    if (!selectedWithdrawMethod) { alert("একটি মেথড সিলেক্ট করুন!"); return; }
+    if (!amt || amt < 500) { alert("ন্যূনতম ৫০০ টাকা উইথড্র করতে হবে!"); return; }
+    if (!num) { alert("একাউন্ট নাম্বার দিন!"); return; }
+
+    // ব্যালেন্স চেক এবং উইথড্র রিকোয়েস্ট
+    db.ref('users/' + uid + '/balance').once('value').then(snap => {
+        let currentBalance = parseFloat(snap.val() || 0);
+        if (amt > currentBalance) {
+            alert("আপনার পর্যাপ্ত ব্যালেন্স নেই!");
+        } else {
+            db.ref('withdraws/' + uid).push({
+                method: selectedWithdrawMethod,
+                type: type,
+                amount: amt,
+                number: num,
+                status: 'pending',
+                time: Date.now()
+            }).then(() => {
+                alert("উইথড্র রিকোয়েস্ট সফল!");
+                document.getElementById('withdrawModal').style.display = 'none';
+                document.getElementById('wAmount').value = '';
+                document.getElementById('wNumber').value = '';
+            });
+        }
+    });
+}
+
+        let currentState = 'login';
+        auth.onAuthStateChanged((user) => {
+    if (user) {
+        document.getElementById('authContainer').style.display = 'none';
+        document.getElementById('menuContainer').style.display = 'block';
+        history.pushState({page: 'dashboard'}, 'Dashboard', '#dashboard');
+
+        db.ref('users/' + user.uid).on('value', (snap) => {
+            let d = snap.val();
+            if(d) {
+                document.getElementById('pName').innerText = d.name || "N/A";
+                document.getElementById('pPhone').innerText = d.phone || "N/A";
+                document.getElementById('pEmail').innerText = d.email || "N/A";
+                
+                // ড্যাশবোর্ড এবং প্রোফাইল মডাল উভয় জায়গার ব্যালেন্স আপডেট
+                let balanceValue = '৳ ' + (d.balance || 0).toFixed(2);
+                document.getElementById('balanceDisplay').innerText = balanceValue;
+                
+                if(document.getElementById('profileBalance')) {
+                    document.getElementById('profileBalance').innerText = balanceValue;
+                }
+
+                if(d.profilePic) document.getElementById('profilePicDisplay').innerHTML = `<img src="${d.profilePic}" style="width:100%; height:100%; border-radius:50%">`;
+            }
+        });
+        currentState = 'dashboard';
+    } else {
+        document.getElementById('authContainer').style.display = 'flex';
+        document.getElementById('menuContainer').style.display = 'none';
+        currentState = 'login';
+    }
+});
+
+        function launchGame() {
+            document.getElementById('menuContainer').style.display = 'none';
+            document.getElementById('gameArea').style.display = 'block';
+            document.getElementById('gameArea').innerHTML = `<iframe src="https://fan794163-del.github.io/my-aviator-game-/?uid=${auth.currentUser.uid}" style="width:100%; height:100%; border:none;"></iframe>`;
+            history.pushState({page: 'game'}, 'Game', '#game');
+            currentState = 'game';
+        }
+
+        window.onpopstate = function(event) {
+            if (currentState === 'game') {
+                document.getElementById('gameArea').style.display = 'none';
+                document.getElementById('gameArea').innerHTML = "";
+                document.getElementById('menuContainer').style.display = 'block';
+                currentState = 'dashboard';
+            } else if (currentState === 'dashboard') {
+                if(confirm("আপনি কি লগ আউট করতে চান?")) {
+                    auth.signOut();
+                } else {
+                    history.pushState({page: 'dashboard'}, 'Dashboard', '#dashboard');
+                }
+            }
+        };
+    </script>
+</body>
+</html>
